@@ -10,4 +10,14 @@ class MasterItem extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    public function categoryItems()
+    {
+        return $this->belongsToMany(
+            CategoryItem::class,
+            'category_items_master_items',
+            'master_item_id',
+            'category_item_id'
+        );
+    }
 }
