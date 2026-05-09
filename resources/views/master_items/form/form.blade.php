@@ -44,7 +44,7 @@
             <option @if($selected=='Bukulapuk' ) selected @endif>Bukulapuk</option>
             <option @if($selected=='TokoBagas' ) selected @endif>TokoBagas</option>
             <option @if($selected=='E Commurz' ) selected @endif>E Commurz</option>
-            <option @if($selected=='Blublu' ) selected @endif>Blublu</option>
+            <optio @if($selected=='Blublu' ) selected @endif>Blublu</option>
         </select>
     </div>
 
@@ -63,54 +63,32 @@
         </select>
     </div>
 
-    @php
+    <div class="form-group">
+        <label>Category Item</label>
 
-    $selectedCategories = [];
+        <div class="form-group">
+            @foreach ($categoryItems as $category)
+            <input type="checkbox" name="category_item_ids[]" value="{{ $category->id }}">
 
-    if (!empty($item)) {
-
-    $selectedCategories = $item->categoryItems
-    ->pluck('id')
-    ->toArray();
-    }
-
-    @endphp
-
-    @foreach ($categoryItems as $category)
-
-    <div class="form-check">
-
-        <input class="form-check-input" type="checkbox" name="category_item_ids[]" value="{{ $category->id }}"
-            @if(in_array($category->id, $selectedCategories))
-        checked
-        @endif
-        >
-
-        <label class="form-check-label">
             {{ $category->nama }}
-        </label>
+            @endforeach
+        </div>
 
+        @error('category_item_ids')
+
+        <small class="text-danger">
+            {{ $message }}
+        </small>
+
+        @enderror
     </div>
-
-    @endforeach
 
 
     {{-- File Upload --}}
     <div class="form-group">
         <label>Upload File</label>
-
-        @if (!empty($item->foto))
-
-        <div class="mb-2">
-
-            <img src="{{ asset('uploads/' . $item->foto) }}" width="150" style="border-radius:10px; object-fit:cover;">
-
-        </div>
-
-        @endif
         <input type="file" class="form-control" name="file">
     </div>
-
 
     <button class="btn btn-primary mt-3">Submit</button>
 
