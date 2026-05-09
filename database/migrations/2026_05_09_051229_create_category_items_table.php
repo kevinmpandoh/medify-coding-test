@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('category_items', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
+            $table->string('nama')->unique();
             $table->string('kode')->unique();
             $table->timestamps();
         });

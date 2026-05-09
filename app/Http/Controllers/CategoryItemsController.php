@@ -58,6 +58,15 @@ class CategoryItemsController extends Controller
     public function formSubmit(Request $request, $method, $id = 0)
     {
 
+        $request->validate([
+            'nama' => [
+                'required',
+                'string',
+                'max:255',
+                'unique:category_items,nama,' . $id,
+            ],
+        ]);
+
 
 
         if ($method == 'new') {
@@ -66,7 +75,7 @@ class CategoryItemsController extends Controller
             $kode = $kode ? $kode->id + 1 : 1;
             $kode = str_pad($kode, 5, '0', STR_PAD_LEFT);
         } else {
-            $data_item = CategoryItem::find($id);
+            $data_item = CategoryItem::findorFail($id);
             $kode = $data_item->kode;
         }
         $data_item->kode = $kode;
