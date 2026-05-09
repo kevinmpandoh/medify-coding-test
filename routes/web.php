@@ -49,7 +49,7 @@ Route::prefix('category-items')->controller(CategoryItemsController::class)->gro
         Route::post('/form/{method}/{id?}', 'formSubmit');
         Route::delete('/{id}', 'delete');
         Route::get(
-            'category-items/pdf/{kode}',
+            'pdf/{kode}',
             'exportPDF'
         );
     }

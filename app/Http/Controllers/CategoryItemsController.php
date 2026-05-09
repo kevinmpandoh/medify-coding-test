@@ -58,6 +58,8 @@ class CategoryItemsController extends Controller
     public function formSubmit(Request $request, $method, $id = 0)
     {
 
+
+
         if ($method == 'new') {
             $data_item = new CategoryItem;
             $kode = CategoryItem::orderBy('id', 'DESC')->first();
@@ -77,7 +79,7 @@ class CategoryItemsController extends Controller
 
     public function delete($id)
     {
-        $data_item = CategoryItem::find($id);
+        $data_item = CategoryItem::findorFail($id);
         $data_item->delete();
 
         return redirect('category-items');
