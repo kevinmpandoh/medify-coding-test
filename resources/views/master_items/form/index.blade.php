@@ -16,6 +16,7 @@
                 @endif
 
                 <div class="card-body">
+
                     @include('master_items.form.form')
                 </div>
             </div>

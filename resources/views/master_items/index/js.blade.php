@@ -7,6 +7,7 @@
     var end_date = '';
     var data_per_fetch = 500;
     var data_fetched = 0;
+  
 
     $(document).ready(function() {
         $('#table').DataTable({
@@ -40,23 +41,47 @@
                 var data = results.data
 
                 $.each(data, function(index, item) {
-                    array_temp = [];
-                    var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
-                    harga_jual = Math.round(harga_jual)
-                    var kode = item.kode;
+                
+                var harga_jual =
+                item.harga_beli +
+                item.harga_beli * item.laba / 100;
+                
+                harga_jual = Math.round(harga_jual);
+                
+                var kode = item.kode;
+                
+                var html =
+                `<a href="{{url('master-items/view/')}}/${kode}" class="btn btn-primary">
+                    View
+                </a>`;
+                
+                // many to many category
+                var categories = item.category_items
+                .map(category => category.nama)
+                .join(', ');
 
-                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
-
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
-                    })
-                    array_temp.push(harga_jual)
-                    array_temp.push(item.supplier)
-                    array_temp.push(html)
-
-
-                    dataTableObj.row.add(array_temp).draw(true);
+                var foto = '-';
+                
+                if (item.foto) {
+                
+                foto = `
+                <img src="/uploads/${item.foto}" width="80" height="80" style="object-fit:cover;border-radius:8px;">
+                `;
+                }
+                
+                var array_temp = [
+                item.kode,
+                foto,
+                categories,
+                item.nama,
+                item.jenis,
+                item.harga_beli,
+                harga_jual,
+                item.supplier,
+                html
+                ];
+                
+                dataTableObj.row.add(array_temp).draw(false);
                 });
                 $('#loading-filter').hide();
             },
